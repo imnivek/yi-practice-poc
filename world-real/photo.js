@@ -99,7 +99,7 @@ export const makeBackdrop = (scene, TAIL) => {
         gl_FragColor = vec4(c, a);${TAIL}}`,
   });
   const mesh = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 96, 1, true), mat);
-  mesh.renderOrder = -0.5; mesh.frustumCulled = false; scene.add(mesh);
+  mesh.renderOrder = -0.5; mesh.frustumCulled = false; mesh.userData.env = 1; scene.add(mesh);
   return {
     mesh, mat,
     follow(cam) { mesh.position.set(cam.position.x, cam.position.y - 26 + H * (0.5 - HOR), cam.position.z); },
